@@ -1,4 +1,5 @@
 #pragma once
+#include "OAutorze.h"
 
 namespace POiIOkubeczki {
 
@@ -45,6 +46,7 @@ namespace POiIOkubeczki {
 	private: System::Windows::Forms::ToolStripMenuItem^ dodajKubekToolStripMenuItem;
 	private: System::Windows::Forms::ToolStripMenuItem^ usuñKubekToolStripMenuItem;
 	private: System::Windows::Forms::ToolStripMenuItem^ dodajSubstancjeToolStripMenuItem;
+	private: System::Windows::Forms::ToolStripMenuItem^ oAutorzeToolStripMenuItem;
 	protected:
 
 	private:
@@ -65,20 +67,21 @@ namespace POiIOkubeczki {
 			this->zamknijToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->edycjaToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->substancjeToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
-			this->kubekToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->dodajDoMenuToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->statystykaToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->kubekToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->dodajKubekToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->usuñKubekToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->dodajSubstancjeToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->oAutorzeToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->menuStrip1->SuspendLayout();
 			this->SuspendLayout();
 			// 
 			// menuStrip1
 			// 
-			this->menuStrip1->Items->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(2) {
+			this->menuStrip1->Items->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(3) {
 				this->plikToolStripMenuItem,
-					this->edycjaToolStripMenuItem
+					this->edycjaToolStripMenuItem, this->oAutorzeToolStripMenuItem
 			});
 			this->menuStrip1->Location = System::Drawing::Point(0, 0);
 			this->menuStrip1->Name = L"menuStrip1";
@@ -121,6 +124,18 @@ namespace POiIOkubeczki {
 			this->substancjeToolStripMenuItem->Text = L"Substancje";
 			this->substancjeToolStripMenuItem->Click += gcnew System::EventHandler(this, &MainWin::substancjeToolStripMenuItem_Click);
 			// 
+			// dodajDoMenuToolStripMenuItem
+			// 
+			this->dodajDoMenuToolStripMenuItem->Name = L"dodajDoMenuToolStripMenuItem";
+			this->dodajDoMenuToolStripMenuItem->Size = System::Drawing::Size(156, 22);
+			this->dodajDoMenuToolStripMenuItem->Text = L"Dodaj do menu";
+			// 
+			// statystykaToolStripMenuItem
+			// 
+			this->statystykaToolStripMenuItem->Name = L"statystykaToolStripMenuItem";
+			this->statystykaToolStripMenuItem->Size = System::Drawing::Size(156, 22);
+			this->statystykaToolStripMenuItem->Text = L"Statystyka";
+			// 
 			// kubekToolStripMenuItem
 			// 
 			this->kubekToolStripMenuItem->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(3) {
@@ -131,35 +146,30 @@ namespace POiIOkubeczki {
 			this->kubekToolStripMenuItem->Size = System::Drawing::Size(180, 22);
 			this->kubekToolStripMenuItem->Text = L"Kubek";
 			// 
-			// dodajDoMenuToolStripMenuItem
-			// 
-			this->dodajDoMenuToolStripMenuItem->Name = L"dodajDoMenuToolStripMenuItem";
-			this->dodajDoMenuToolStripMenuItem->Size = System::Drawing::Size(180, 22);
-			this->dodajDoMenuToolStripMenuItem->Text = L"Dodaj do menu";
-			// 
-			// statystykaToolStripMenuItem
-			// 
-			this->statystykaToolStripMenuItem->Name = L"statystykaToolStripMenuItem";
-			this->statystykaToolStripMenuItem->Size = System::Drawing::Size(180, 22);
-			this->statystykaToolStripMenuItem->Text = L"Statystyka";
-			// 
 			// dodajKubekToolStripMenuItem
 			// 
 			this->dodajKubekToolStripMenuItem->Name = L"dodajKubekToolStripMenuItem";
-			this->dodajKubekToolStripMenuItem->Size = System::Drawing::Size(180, 22);
+			this->dodajKubekToolStripMenuItem->Size = System::Drawing::Size(164, 22);
 			this->dodajKubekToolStripMenuItem->Text = L"Dodaj kubek";
 			// 
 			// usuñKubekToolStripMenuItem
 			// 
 			this->usuñKubekToolStripMenuItem->Name = L"usuñKubekToolStripMenuItem";
-			this->usuñKubekToolStripMenuItem->Size = System::Drawing::Size(180, 22);
+			this->usuñKubekToolStripMenuItem->Size = System::Drawing::Size(164, 22);
 			this->usuñKubekToolStripMenuItem->Text = L"Usuñ kubek";
 			// 
 			// dodajSubstancjeToolStripMenuItem
 			// 
 			this->dodajSubstancjeToolStripMenuItem->Name = L"dodajSubstancjeToolStripMenuItem";
-			this->dodajSubstancjeToolStripMenuItem->Size = System::Drawing::Size(180, 22);
+			this->dodajSubstancjeToolStripMenuItem->Size = System::Drawing::Size(164, 22);
 			this->dodajSubstancjeToolStripMenuItem->Text = L"Dodaj substancje";
+			// 
+			// oAutorzeToolStripMenuItem
+			// 
+			this->oAutorzeToolStripMenuItem->Name = L"oAutorzeToolStripMenuItem";
+			this->oAutorzeToolStripMenuItem->Size = System::Drawing::Size(70, 20);
+			this->oAutorzeToolStripMenuItem->Text = L"O autorze";
+			this->oAutorzeToolStripMenuItem->Click += gcnew System::EventHandler(this, &MainWin::oAutorzeToolStripMenuItem_Click);
 			// 
 			// MainWin
 			// 
@@ -185,6 +195,10 @@ private: System::Void zamknijToolStripMenuItem_Click(System::Object^ sender, Sys
 
 	if (answer == System::Windows::Forms::DialogResult::Yes)
 		Application::Exit();
+}
+private: System::Void oAutorzeToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
+	OAutorze^ autor_info = gcnew OAutorze();
+	autor_info->Show();
 }
 };
 }

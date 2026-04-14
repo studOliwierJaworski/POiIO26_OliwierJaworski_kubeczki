@@ -27,15 +27,22 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="MainWin1.cpp" />
+    <ClCompile Include="OAutorze.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MainWin1.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="OAutorze.h">
       <FileType>CppForm</FileType>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="MainWin1.resx">
       <DependentUpon>MainWin1.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="OAutorze.resx">
+      <DependentUpon>OAutorze.h</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup Label="Globals">
