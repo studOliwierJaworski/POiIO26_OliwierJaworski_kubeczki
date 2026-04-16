@@ -28,6 +28,8 @@
   <ItemGroup>
     <ClCompile Include="MainWin1.cpp" />
     <ClCompile Include="OAutorze.cpp" />
+    <ClCompile Include="TCup.cpp" />
+    <ClCompile Include="TSubstance.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MainWin1.h">
@@ -36,6 +38,8 @@
     <ClInclude Include="OAutorze.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="TCup.h" />
+    <ClInclude Include="TSubstance.h" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="MainWin.resx" />
