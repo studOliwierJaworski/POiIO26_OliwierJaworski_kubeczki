@@ -35,6 +35,10 @@ namespace POiIOkubeczki {
 			}
 		}
 	private: System::Windows::Forms::TextBox^ autor_info;
+
+
+
+
 	protected:
 
 	protected:
@@ -85,5 +89,7 @@ namespace POiIOkubeczki {
 	private: System::Void OAutorze_Load(System::Object^ sender, System::EventArgs^ e) {
 		autor_info->Text = "\r\n\r\nProgram kubeczki\r\n====\r\nAutor: Oliwier Jaworski\r\n====\r\n2026";
 	}
-	};
+
+
+};
 }

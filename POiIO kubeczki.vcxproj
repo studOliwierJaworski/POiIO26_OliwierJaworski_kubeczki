@@ -38,6 +38,7 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="MainWin.resx" />
     <EmbeddedResource Include="MainWin1.resx">
       <DependentUpon>MainWin1.h</DependentUpon>
     </EmbeddedResource>
