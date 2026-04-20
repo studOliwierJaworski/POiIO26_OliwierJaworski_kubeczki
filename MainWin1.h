@@ -20,6 +20,12 @@ namespace POiIOkubeczki {
 		Generic::List<PictureBox^>^ cups = gcnew Generic::List<PictureBox^>();
 		int cupID = -1;
 	private: System::Windows::Forms::ImageList^ imageList1;
+	private: System::Windows::Forms::ComboBox^ subList;
+	private: System::Windows::Forms::TextBox^ subMl;
+	private: System::Windows::Forms::Button^ wlej;
+	private: System::Windows::Forms::Button^ anuluj;
+
+
 		   Generic::List<Label^>^ lbl_cups = gcnew Generic::List<Label^>();
 	public:
 		MainWin(void)
@@ -90,6 +96,10 @@ namespace POiIOkubeczki {
 			this->addSubMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->oAutorzeToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->imageList1 = (gcnew System::Windows::Forms::ImageList(this->components));
+			this->subList = (gcnew System::Windows::Forms::ComboBox());
+			this->subMl = (gcnew System::Windows::Forms::TextBox());
+			this->wlej = (gcnew System::Windows::Forms::Button());
+			this->anuluj = (gcnew System::Windows::Forms::Button());
 			this->menuStrip1->SuspendLayout();
 			this->SuspendLayout();
 			// 
@@ -136,7 +146,7 @@ namespace POiIOkubeczki {
 					this->statystykaToolStripMenuItem
 			});
 			this->substancjeToolStripMenuItem->Name = L"substancjeToolStripMenuItem";
-			this->substancjeToolStripMenuItem->Size = System::Drawing::Size(180, 22);
+			this->substancjeToolStripMenuItem->Size = System::Drawing::Size(131, 22);
 			this->substancjeToolStripMenuItem->Text = L"Substancje";
 			this->substancjeToolStripMenuItem->Click += gcnew System::EventHandler(this, &MainWin::substancjeToolStripMenuItem_Click);
 			// 
@@ -159,13 +169,13 @@ namespace POiIOkubeczki {
 					this->delCupMenuItem, this->addSubMenuItem
 			});
 			this->kubekToolStripMenuItem->Name = L"kubekToolStripMenuItem";
-			this->kubekToolStripMenuItem->Size = System::Drawing::Size(180, 22);
+			this->kubekToolStripMenuItem->Size = System::Drawing::Size(131, 22);
 			this->kubekToolStripMenuItem->Text = L"Kubek";
 			// 
 			// dodajKubekToolStripMenuItem
 			// 
 			this->dodajKubekToolStripMenuItem->Name = L"dodajKubekToolStripMenuItem";
-			this->dodajKubekToolStripMenuItem->Size = System::Drawing::Size(180, 22);
+			this->dodajKubekToolStripMenuItem->Size = System::Drawing::Size(164, 22);
 			this->dodajKubekToolStripMenuItem->Text = L"Dodaj kubek";
 			this->dodajKubekToolStripMenuItem->Click += gcnew System::EventHandler(this, &MainWin::dodajKubekToolStripMenuItem_Click);
 			// 
@@ -173,15 +183,16 @@ namespace POiIOkubeczki {
 			// 
 			this->delCupMenuItem->Enabled = false;
 			this->delCupMenuItem->Name = L"delCupMenuItem";
-			this->delCupMenuItem->Size = System::Drawing::Size(180, 22);
+			this->delCupMenuItem->Size = System::Drawing::Size(164, 22);
 			this->delCupMenuItem->Text = L"Usuñ kubek";
 			// 
 			// addSubMenuItem
 			// 
 			this->addSubMenuItem->Enabled = false;
 			this->addSubMenuItem->Name = L"addSubMenuItem";
-			this->addSubMenuItem->Size = System::Drawing::Size(180, 22);
+			this->addSubMenuItem->Size = System::Drawing::Size(164, 22);
 			this->addSubMenuItem->Text = L"Dodaj substancje";
+			this->addSubMenuItem->Click += gcnew System::EventHandler(this, &MainWin::addSubMenuItem_Click_1);
 			// 
 			// oAutorzeToolStripMenuItem
 			// 
@@ -196,12 +207,60 @@ namespace POiIOkubeczki {
 			this->imageList1->TransparentColor = System::Drawing::Color::Transparent;
 			this->imageList1->Images->SetKeyName(0, L"cup.png");
 			// 
+			// subList
+			// 
+			this->subList->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
+			this->subList->FormattingEnabled = true;
+			this->subList->Location = System::Drawing::Point(12, 273);
+			this->subList->Name = L"subList";
+			this->subList->Size = System::Drawing::Size(199, 21);
+			this->subList->TabIndex = 1;
+			this->subList->Visible = false;
+			// 
+			// subMl
+			// 
+			this->subMl->Location = System::Drawing::Point(12, 302);
+			this->subMl->Name = L"subMl";
+			this->subMl->Size = System::Drawing::Size(199, 20);
+			this->subMl->TabIndex = 2;
+			this->subMl->Text = L"Wpisz iloœæ w [ml]";
+			this->subMl->TextAlign = System::Windows::Forms::HorizontalAlignment::Right;
+			this->subMl->Visible = false;
+			this->subMl->KeyUp += gcnew System::Windows::Forms::KeyEventHandler(this, &MainWin::subMl_KeyUp);
+			this->subMl->MouseDown += gcnew System::Windows::Forms::MouseEventHandler(this, &MainWin::subMl_MouseDown);
+			// 
+			// wlej
+			// 
+			this->wlej->Location = System::Drawing::Point(12, 330);
+			this->wlej->Name = L"wlej";
+			this->wlej->Size = System::Drawing::Size(75, 23);
+			this->wlej->TabIndex = 3;
+			this->wlej->Text = L"Wlej";
+			this->wlej->UseVisualStyleBackColor = true;
+			this->wlej->Visible = false;
+			this->wlej->Click += gcnew System::EventHandler(this, &MainWin::wlej_Click);
+			// 
+			// anuluj
+			// 
+			this->anuluj->Location = System::Drawing::Point(135, 330);
+			this->anuluj->Name = L"anuluj";
+			this->anuluj->Size = System::Drawing::Size(75, 23);
+			this->anuluj->TabIndex = 4;
+			this->anuluj->Text = L"Anuluj";
+			this->anuluj->UseVisualStyleBackColor = true;
+			this->anuluj->Visible = false;
+			this->anuluj->Click += gcnew System::EventHandler(this, &MainWin::anuluj_Click);
+			// 
 			// MainWin
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->AutoScroll = true;
 			this->ClientSize = System::Drawing::Size(1066, 716);
+			this->Controls->Add(this->anuluj);
+			this->Controls->Add(this->wlej);
+			this->Controls->Add(this->subMl);
+			this->Controls->Add(this->subList);
 			this->Controls->Add(this->menuStrip1);
 			this->MainMenuStrip = this->menuStrip1;
 			this->Name = L"MainWin";
@@ -264,6 +323,11 @@ private: Void cleanLblCup() {
 	delCupMenuItem->Text = L"Usuñ kubek";
 	addSubMenuItem->Enabled = false;
 	addSubMenuItem->Text = L"Dodaj substancje";
+
+	subList->Visible = false;
+	subMl->Visible = false;
+	wlej->Visible = false;
+	anuluj->Visible = false;
 	cupID = -1;
 }
 
@@ -322,11 +386,89 @@ private: Void getCupID(Label^ lbl) {
 	cupID = _id;
 }
 
+private: Void fillSubList() {
+	subList->Items->Clear();
+	int count = substancje.size();
+
+	for (int i = 0; i < count; i++) {
+		std::string name = substancje[i].get_name();
+		String^ name_cli = gcnew String(name.c_str());
+		subList->Items->Add(name_cli);
+	}
+}
+
 
 private: System::Void MainWin_Load(System::Object^ sender, System::EventArgs^ e) {
 }
 private: System::Void MainWin_Click(System::Object^ sender, System::EventArgs^ e) {
 	cleanLblCup();
+}
+private: System::Void addSubMenuItem_Click_1(System::Object^ sender, System::EventArgs^ e) {
+	fillSubList();
+	subList->Location = System::Drawing::Point(12 + (10 + 199) * cupID,
+		273);
+	subMl->Location = System::Drawing::Point(12 + (10 + 199) * cupID,
+		302);
+	wlej->Location = System::Drawing::Point(12 + (10 + 199) * cupID, 330);
+	anuluj->Location = System::Drawing::Point(135 + (10 + 199) * cupID,
+		330);
+
+	subMl->Text = L"Wpisz iloœæ w [ml]";
+
+
+	subList->Visible = true;
+	subMl->Visible = true;
+	wlej->Visible = true;
+	anuluj->Visible = true;
+}
+private: System::Void subMl_MouseDown(System::Object^ sender, System::Windows::Forms::MouseEventArgs^ e) {
+	subMl->Text = "";
+}
+private: System::Void subMl_KeyUp(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e) {
+	String^ text = subMl->Text;
+
+	try {
+		int num = Convert::ToInt32(text);
+
+		if (num <= 0) {
+			MessageBox::Show("WprowadŸ liczbê ca³kowit¹ dodatni¹", "Program kalkulator", MessageBoxButtons::OK, 
+				MessageBoxIcon::Error);
+			subMl->Text = "";
+		}
+	}
+	catch (...) {
+		MessageBox::Show("WprowadŸ liczbê", "Program kalkulator",
+			MessageBoxButtons::OK, MessageBoxIcon::Error);
+
+		if (text->Length > 0) subMl->Text = text->Substring(0, text-> Length - 1);
+		else subMl->Text = "";
+	}
+}
+private: System::Void anuluj_Click(System::Object^ sender, System::EventArgs^ e) {
+	cleanLblCup();
+}
+private: System::Void wlej_Click(System::Object^ sender, System::EventArgs^ e) {
+	String^ text = subMl->Text;
+	try {
+		int num = Convert::ToInt32(text);
+		int index = subList->SelectedIndex;
+
+		if (index >= 0) {
+			MessageBox::Show("Poprawne dane - w kolejnym zadaniu zajmiemy siê warstw¹ logiczn¹", "Program kalkulator", MessageBoxButtons::OK, 
+				MessageBoxIcon::Information);
+			cleanLblCup();
+		}
+		else {
+			MessageBox::Show("Wybierz ciecz do dolania!",
+				"Program kalkulator", MessageBoxButtons::OK,
+				MessageBoxIcon::Error);
+		}
+	}
+	catch (...) {
+		MessageBox::Show("WprowadŸ liczbê", "Program kalkulator",
+			MessageBoxButtons::OK, MessageBoxIcon::Error);
+		subMl->Text = "";
+	}
 }
 };
 }

@@ -3,6 +3,7 @@
 //
 #pragma once
 #include <iostream>
+#include <vector>
 
 // Klasa opisująca właściwosći pojedynczej substancji
 class TSubstance {
