@@ -20,6 +20,14 @@ public:
     void show(); // funkcjonalność do wyświetlenia kilku podstawowych informacji o tym co mamy w kubku
     std::string info(int _id);
 
+    std::vector<TSubstance> get_cup_substances() {
+        return substances;
+    }
+
+    std::vector<double> get_cup_volumes() {
+        return volumes;
+    }
+
 private:
     void print_coe_vol();   // obliczanie współczynnika objętościowego udziału
     void print_coe_mass();  // obliczanie współczynnika masowego udziału
