@@ -18,6 +18,7 @@ public:
     void addPercMass(std::string name, double percent); // // funkcjonalność dolania cieczy do poziomu określonego procenta masy
     void transfer(TCup* targetCup, double percent); // funkcjonalność przelewania między kubkami
     void show(); // funkcjonalność do wyświetlenia kilku podstawowych informacji o tym co mamy w kubku
+    std::string info(int _id);
 
 private:
     void print_coe_vol();   // obliczanie współczynnika objętościowego udziału

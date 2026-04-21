@@ -3,6 +3,7 @@
 //
 #include "TCup.h"
 #include <vector>
+#include <string>
 using namespace std;
 
 void TCup::add(TSubstance substance, double volume_in_ml) {
@@ -159,6 +160,20 @@ int TCup::get_substance_id(string name) {
     return _id; // zwracamy id szukanej cieczy, lub -1 jesli nie znajdziemy takowej
 }
 
+
+string TCup::info(int _id)
+{
+    string info = "Kubek #" + to_string(_id) + "\n";
+    int count = substances.size();
+
+    for (int i = 0; i < count; i++)
+    {
+        string ml = std::to_string(volumes[i] * 1e6);
+        info += substances[i].get_name() + ": " + ml + "ml\n";
+    }
+
+    return info;
+}
 
 double TCup::totalV() {
     double Vtot = 0;

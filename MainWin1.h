@@ -1,6 +1,7 @@
 #pragma once
 #include "OAutorze.h"
 #include "TCup.h"
+#include <msclr/marshal_cppstd.h>
 
 namespace POiIOkubeczki {
 
@@ -277,8 +278,8 @@ namespace POiIOkubeczki {
 #pragma endregion
 
 private: Void addTCup() {
-	TCup cup;
-	cups_pnt.push_back(&cup);
+	TCup* cup = new TCup;
+	cups_pnt.push_back(cup);
 }
 
 
@@ -452,6 +453,27 @@ private: System::Void subMl_KeyUp(System::Object^ sender, System::Windows::Forms
 		else subMl->Text = "";
 	}
 }
+
+void show_cup_info()
+{
+	TCup* cup_pnt = cups_pnt[cupID];
+	std::string info = cup_pnt->info(cupID);
+
+	String^ info_cli = gcnew String(info.c_str());
+	MessageBox::Show(info_cli, "Program kalkulator",MessageBoxButtons::OK, MessageBoxIcon::Information);
+}
+
+
+void add_substance_to_cup(int vol)
+{
+		   String^ selected = subList->SelectedItem->ToString();
+		   std::string name = msclr::interop::marshal_as<std::string>(selected);
+
+		   TCup* cup_pnt = cups_pnt[cupID];
+		   cup_pnt->add(name, vol);
+		   show_cup_info();
+}
+
 private: System::Void anuluj_Click(System::Object^ sender, System::EventArgs^ e) {
 	cleanLblCup();
 	add_substance_active = false;
@@ -459,21 +481,27 @@ private: System::Void anuluj_Click(System::Object^ sender, System::EventArgs^ e)
 }
 private: System::Void wlej_Click(System::Object^ sender, System::EventArgs^ e) {
 	String^ text = subMl->Text;
+	int vol = 0;
+
 	try {
-		int num = Convert::ToInt32(text);
+		vol = Convert::ToInt32(text);
 		int index = subList->SelectedIndex;
 
 		if (index >= 0) {
-			MessageBox::Show("Poprawne dane - w kolejnym zadaniu zajmiemy siê warstw¹ logiczn¹", "Program kalkulator", MessageBoxButtons::OK, 
-				MessageBoxIcon::Information);
+			add_substance_to_cup(vol);
+
+			cleanLblCup();
+			add_substance_active = false;
+			menuStrip1->Enabled = true;
+			// MessageBox::Show("Poprawne dane - w kolejnym zadaniu zajmiemy siê warstw¹ logiczn¹", "Program kalkulator", MessageBoxButtons::OK, 
+			//	MessageBoxIcon::Information);
 			cleanLblCup();
 			add_substance_active = false;
 			menuStrip1->Enabled = true;
 		}
 		else {
 			MessageBox::Show("Wybierz ciecz do dolania!",
-				"Program kalkulator", MessageBoxButtons::OK,
-				MessageBoxIcon::Error);
+				"Program kalkulator", MessageBoxButtons::OK,MessageBoxIcon::Error);
 		}
 	}
 	catch (...) {
