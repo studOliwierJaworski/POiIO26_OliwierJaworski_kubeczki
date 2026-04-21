@@ -34,6 +34,7 @@ namespace POiIOkubeczki {
 		MainWin(void)
 		{
 			InitializeComponent();
+			this->KeyPreview = true;
 			//
 			//TODO: W tym miejscu dodaj kod konstruktora
 			//
@@ -270,6 +271,7 @@ namespace POiIOkubeczki {
 			this->Text = L"Program kubeczki";
 			this->Load += gcnew System::EventHandler(this, &MainWin::MainWin_Load);
 			this->Click += gcnew System::EventHandler(this, &MainWin::MainWin_Click);
+			this->KeyDown += gcnew System::Windows::Forms::KeyEventHandler(this, &MainWin::MainWin_KeyDown);
 			this->menuStrip1->ResumeLayout(false);
 			this->menuStrip1->PerformLayout();
 			this->ResumeLayout(false);
@@ -349,12 +351,21 @@ private: System::Void oAutorzeToolStripMenuItem_Click(System::Object^ sender, Sy
 	autor_info->Show();
 }
 private: System::Void dodajKubekToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
+		add_cup_gui();
+}
+
+private: Void add_cup_gui() {
 	addTCup();
 	addCup();
 	addLblCup();
 }
+
 private: System::Void selectCup(System::Object^ sender, System::EventArgs^ e)
 {
+	select_cup_gui(sender);
+}
+
+private: Void select_cup_gui(System::Object^ sender) {
 	if (add_substance_active == false) {
 		cleanLblCup();
 
@@ -412,6 +423,10 @@ private: System::Void MainWin_Click(System::Object^ sender, System::EventArgs^ e
 	if (add_substance_active == false) cleanLblCup();
 }
 private: System::Void addSubMenuItem_Click_1(System::Object^ sender, System::EventArgs^ e) {
+		add_sub_gui();
+}
+
+private: Void add_sub_gui() {
 	add_substance_active = true;
 	menuStrip1->Enabled = false;
 	fillSubList();
@@ -431,6 +446,7 @@ private: System::Void addSubMenuItem_Click_1(System::Object^ sender, System::Eve
 	wlej->Visible = true;
 	anuluj->Visible = true;
 }
+
 private: System::Void subMl_MouseDown(System::Object^ sender, System::Windows::Forms::MouseEventArgs^ e) {
 	subMl->Text = "";
 }
@@ -565,6 +581,22 @@ private: System::Void wlej_Click(System::Object^ sender, System::EventArgs^ e) {
 		MessageBox::Show("WprowadŸ liczbê", "Program kalkulator",
 			MessageBoxButtons::OK, MessageBoxIcon::Error);
 		subMl->Text = "";
+	}
+}
+private: System::Void MainWin_KeyDown(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e) {
+	if (e->KeyCode == Keys::Oemplus)
+	{
+		if (cupID == -1) add_cup_gui();
+		else add_sub_gui();
+	}
+	if ((e->KeyCode >= Keys::D0) && (e->KeyCode <= Keys::D9))
+	{
+		int i = e->KeyValue - 48;
+		if (i < cups->Count)
+		{
+			Label^ cup_lbl = lbl_cups[i];
+			select_cup_gui(cup_lbl);
+		}
 	}
 }
 };
