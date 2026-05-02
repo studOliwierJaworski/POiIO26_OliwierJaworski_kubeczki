@@ -1,0 +1,10 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="KubkiBackendCore/KubkiBackendCore.vcxproj" Id="432e95a2-83cd-48a7-b961-3e1355795086" />
+  <Project Path="KubkiConsole/KubkiConsole.vcxproj" Id="626ae1df-1561-4692-9b55-d714311cc63c">
+    <BuildDependency Project="KubkiBackendCore/KubkiBackendCore.vcxproj" />
+  </Project>
+</Solution>

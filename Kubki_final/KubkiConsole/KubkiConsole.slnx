@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="KubkiConsole.vcxproj" Id="626ae1df-1561-4692-9b55-d714311cc63c" />
+</Solution>

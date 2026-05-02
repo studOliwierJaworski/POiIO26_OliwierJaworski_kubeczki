@@ -1,0 +1,3 @@
+﻿  WrapperTCup.cpp
+C:\Users\jawor\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Kubki_final\KubkiConsole\WrapperTCup.cpp(50,16): warning C4267: "inicjowanie": konwersja z "size_t" do "int", możliwa utrata danych
+  KubkiConsole.vcxproj -> C:\Users\jawor\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Kubki_final\x64\Debug\KubkiConsole.exe

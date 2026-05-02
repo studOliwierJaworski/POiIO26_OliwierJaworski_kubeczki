@@ -1,0 +1,11 @@
+﻿  pch.cpp
+  TCup.cpp
+C:\Users\jawor\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Kubki_final\KubkiBackendCore\TCup.cpp(152,15): warning C4267: "inicjowanie": konwersja z "size_t" do "int", możliwa utrata danych
+  (kompilowanie pliku źródłowego „/TCup.cpp”)
+  
+C:\Users\jawor\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Kubki_final\KubkiBackendCore\TCup.cpp(177,15): warning C4267: "inicjowanie": konwersja z "size_t" do "int", możliwa utrata danych
+  (kompilowanie pliku źródłowego „/TCup.cpp”)
+  
+  TSubstance.cpp
+  Generowanie kodu...
+  KubkiBackendCore.vcxproj -> C:\Users\jawor\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Kubki_final\x64\Debug\KubkiBackendCore.lib
