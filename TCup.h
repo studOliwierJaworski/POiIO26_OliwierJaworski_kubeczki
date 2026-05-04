@@ -18,6 +18,10 @@ public:
     void addPercMass(std::string name, double percent); // // funkcjonalność dolania cieczy do poziomu określonego procenta masy
     void transfer(TCup* targetCup, double percent); // funkcjonalność przelewania między kubkami
     void show(); // funkcjonalność do wyświetlenia kilku podstawowych informacji o tym co mamy w kubku
+    
+    // przeniesione, żeby użyć w histogram.h
+  int get_substance_id(std::string name); // wpisujemy nazwę, funkcja znajdzie nam id substancji
+
     std::string info(int _id);
 
     std::vector<TSubstance> get_cup_substances() {
@@ -31,7 +35,7 @@ public:
 private:
     void print_coe_vol();   // obliczanie współczynnika objętościowego udziału
     void print_coe_mass();  // obliczanie współczynnika masowego udziału
-    int get_substance_id(std::string name); // wpisujemy nazwę, funkcja znajdzie nam id substancji
+//int get_substance_id(std::string name); // wpisujemy nazwę, funkcja znajdzie nam id substancji
     double totalV();    // zliczanie całkowitej objętości w kubku
     double totalM();    // zliczanie całkowitej masy w kubku
 };

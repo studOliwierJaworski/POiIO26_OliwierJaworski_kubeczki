@@ -1,0 +1,6 @@
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\POiIO kubeczki\x64\Debug\POiIO kubeczki.vcxproj.AssemblyReference.cache
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\POiIO kubeczki\x64\Debug\POiIOkubeczki.Histogram.resources
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\POiIO kubeczki\x64\Debug\POiIOkubeczki.MainWin.resources
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\POiIO kubeczki\x64\Debug\POiIOkubeczki.MainWin1.resources
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\POiIO kubeczki\x64\Debug\POiIOkubeczki.OAutorze.resources
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\POiIO kubeczki\x64\Debug\POiIO kubeczki.vcxproj.GenerateResource.cache

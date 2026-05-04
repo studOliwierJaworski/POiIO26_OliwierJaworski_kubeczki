@@ -1,0 +1,53 @@
+﻿  Histogram.cpp
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Histogram.h(127,21): warning C4267: "inicjowanie": konwersja z "size_t" do "int", możliwa utrata danych
+  (kompilowanie pliku źródłowego „Histogram.cpp”)
+  
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Histogram.h(128,22): warning C4267: "inicjowanie": konwersja z "size_t" do "int", możliwa utrata danych
+  (kompilowanie pliku źródłowego „Histogram.cpp”)
+  
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Histogram.h(143,48): warning C4244: "+=": konwersja z "_Ty" do "_Ty", możliwa utrata danych
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Histogram.h(143,48): warning C4244:         with
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Histogram.h(143,48): warning C4244:         [
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Histogram.h(143,48): warning C4244:             _Ty=double
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Histogram.h(143,48): warning C4244:         ]
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Histogram.h(143,48): warning C4244:         and
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Histogram.h(143,48): warning C4244:         [
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Histogram.h(143,48): warning C4244:             _Ty=int
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Histogram.h(143,48): warning C4244:         ]
+  (kompilowanie pliku źródłowego „Histogram.cpp”)
+  
+  MainWin1.cpp
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Histogram.h(127,21): warning C4267: "inicjowanie": konwersja z "size_t" do "int", możliwa utrata danych
+  (kompilowanie pliku źródłowego „MainWin1.cpp”)
+  
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Histogram.h(128,22): warning C4267: "inicjowanie": konwersja z "size_t" do "int", możliwa utrata danych
+  (kompilowanie pliku źródłowego „MainWin1.cpp”)
+  
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Histogram.h(143,48): warning C4244: "+=": konwersja z "_Ty" do "_Ty", możliwa utrata danych
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Histogram.h(143,48): warning C4244:         with
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Histogram.h(143,48): warning C4244:         [
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Histogram.h(143,48): warning C4244:             _Ty=double
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Histogram.h(143,48): warning C4244:         ]
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Histogram.h(143,48): warning C4244:         and
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Histogram.h(143,48): warning C4244:         [
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Histogram.h(143,48): warning C4244:             _Ty=int
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\Histogram.h(143,48): warning C4244:         ]
+  (kompilowanie pliku źródłowego „MainWin1.cpp”)
+  
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\MainWin1.h(412,12): warning C4267: "inicjowanie": konwersja z "size_t" do "int", możliwa utrata danych
+  (kompilowanie pliku źródłowego „MainWin1.cpp”)
+  
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\MainWin1.h(508,11): warning C4244: "inicjowanie": konwersja z "_Ty" do "int", możliwa utrata danych
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\MainWin1.h(508,11): warning C4244:         with
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\MainWin1.h(508,11): warning C4244:         [
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\MainWin1.h(508,11): warning C4244:             _Ty=double
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\MainWin1.h(508,11): warning C4244:         ]
+  (kompilowanie pliku źródłowego „MainWin1.cpp”)
+  
+  TCup.cpp
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\TCup.cpp(142,15): warning C4267: "inicjowanie": konwersja z "size_t" do "int", możliwa utrata danych
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\TCup.cpp(167,15): warning C4267: "inicjowanie": konwersja z "size_t" do "int", możliwa utrata danych
+C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\TCup.cpp(197,15): warning C4267: "inicjowanie": konwersja z "size_t" do "int", możliwa utrata danych
+  Generowanie kodu...
+  Histogram.obj : napotkano moduł MSIL; konsolidowanie przyrostowe jest wyłączone dla modułów MSIL; zostanie wykonana pełna konsolidacja
+  POiIO kubeczki.vcxproj -> C:\Users\LabPOIO-10\Desktop\POiIO26_OliwierJaworski_kubeczki-master\x64\Debug\POiIO kubeczki.exe

@@ -1,6 +1,7 @@
 #pragma once
 #include "OAutorze.h"
 #include "TCup.h"
+#include "Histogram.h"
 #include <msclr/marshal_cppstd.h>
 
 namespace POiIOkubeczki {
@@ -150,21 +151,22 @@ namespace POiIOkubeczki {
 					this->statystykaToolStripMenuItem
 			});
 			this->substancjeToolStripMenuItem->Name = L"substancjeToolStripMenuItem";
-			this->substancjeToolStripMenuItem->Size = System::Drawing::Size(131, 22);
+			this->substancjeToolStripMenuItem->Size = System::Drawing::Size(180, 22);
 			this->substancjeToolStripMenuItem->Text = L"Substancje";
 			this->substancjeToolStripMenuItem->Click += gcnew System::EventHandler(this, &MainWin::substancjeToolStripMenuItem_Click);
 			// 
 			// dodajDoMenuToolStripMenuItem
 			// 
 			this->dodajDoMenuToolStripMenuItem->Name = L"dodajDoMenuToolStripMenuItem";
-			this->dodajDoMenuToolStripMenuItem->Size = System::Drawing::Size(156, 22);
+			this->dodajDoMenuToolStripMenuItem->Size = System::Drawing::Size(180, 22);
 			this->dodajDoMenuToolStripMenuItem->Text = L"Dodaj do menu";
 			// 
 			// statystykaToolStripMenuItem
 			// 
 			this->statystykaToolStripMenuItem->Name = L"statystykaToolStripMenuItem";
-			this->statystykaToolStripMenuItem->Size = System::Drawing::Size(156, 22);
+			this->statystykaToolStripMenuItem->Size = System::Drawing::Size(180, 22);
 			this->statystykaToolStripMenuItem->Text = L"Statystyka";
+			this->statystykaToolStripMenuItem->Click += gcnew System::EventHandler(this, &MainWin::statystykaToolStripMenuItem_Click);
 			// 
 			// kubekToolStripMenuItem
 			// 
@@ -173,7 +175,7 @@ namespace POiIOkubeczki {
 					this->delCupMenuItem, this->addSubMenuItem
 			});
 			this->kubekToolStripMenuItem->Name = L"kubekToolStripMenuItem";
-			this->kubekToolStripMenuItem->Size = System::Drawing::Size(131, 22);
+			this->kubekToolStripMenuItem->Size = System::Drawing::Size(180, 22);
 			this->kubekToolStripMenuItem->Text = L"Kubek";
 			// 
 			// dodajKubekToolStripMenuItem
@@ -598,6 +600,10 @@ private: System::Void MainWin_KeyDown(System::Object^ sender, System::Windows::F
 			select_cup_gui(cup_lbl);
 		}
 	}
+}
+private: System::Void statystykaToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
+	Histogram^ hist = gcnew Histogram();
+	hist->Show();
 }
 };
 }
