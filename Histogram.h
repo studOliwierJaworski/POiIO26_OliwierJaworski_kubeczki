@@ -135,16 +135,26 @@ namespace POiIOkubeczki {
 				   (*colors).push_back(color);
 				   for (int i_cup = 0; i_cup < cup_count; i_cup++)
 				   {
-					   int _id_in_cup = cups_pnt[i_cup] -> get_substance_id(name);
-				   if (_id_in_cup >= 0)
-				   {
-					   std::vector<double> cup_vols =
-						   cups_pnt[i_cup]->get_cup_volumes();
-					   (*vols)[i_sub] += cup_vols[_id_in_cup] *1e6;
-				   }
+
+					   // z racji na problem z indeksami substancji do wykresu - ta czêœæ poprawiona przy pomocy AI
+					   // Pobieramy lokaln¹ listê substancji i objêtoœci z tego konkretnego kubka
+					   std::vector<TSubstance> in_cup_subs = cups_pnt[i_cup]->get_cup_substances();
+					   std::vector<double> cup_vols = cups_pnt[i_cup]->get_cup_volumes();
+
+					   // Szukamy, czy szukana substancja (name) w ogóle jest w tym kubku
+					   for (int j = 0; j < in_cup_subs.size(); j++)
+					   {
+						   if (in_cup_subs[j].get_name() == name)
+						   {
+							  
+							   (*vols)[i_sub] += cup_vols[j] * 1e6;
+							   break; // Zastopuj szukanie, przejdŸ do nastêpnego kubka
+						   }
+
+						}
 				   }
 			   }
-	}
+			}
 
 	};
 }
